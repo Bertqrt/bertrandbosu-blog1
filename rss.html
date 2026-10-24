@@ -16,22 +16,3 @@ permalink: /rss/
   </div>
   <a href="{{ '/' | relative_url }}" class="nav-link">&larr; Back to all Thoughts</a>
 </section>
-
-<script>
-  (function () {
-    var btn = document.querySelector('.feed-copy');
-    if (!btn) return;
-    if (!navigator.clipboard) { btn.remove(); return; }
-    btn.addEventListener('click', function () {
-      var url = document.querySelector('.feed-url code').textContent;
-      navigator.clipboard.writeText(url).then(function () {
-        btn.textContent = 'Copied';
-        btn.classList.add('copied');
-        setTimeout(function () {
-          btn.textContent = 'Copy';
-          btn.classList.remove('copied');
-        }, 1800);
-      }).catch(function () {});
-    });
-  })();
-</script>

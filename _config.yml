@@ -6,15 +6,39 @@ permalink: /writing/:title/
 markdown: kramdown
 exclude:
   - CLAUDE.md
+  - README.md
 plugins:
   - jekyll-seo-tag
   - jekyll-feed
   - jekyll-sitemap
 
+# Shown in the footer's copyright line.
+full_name: Bertrand Osei-Owusu Bosu
+
+# Homepage intro text.
+bio: >-
+  I'm Bert. I study computer engineering at UG and spend way too much time
+  messing with embedded systems. This is where I dump what I'm learning,
+  building, and thinking about, mostly unfiltered. Expect a mix of school
+  stuff, side projects that half-work, and whatever's stuck in my head that week.
+
+# Links in the homepage "Find Me" row. The email is split in two and only
+# joined when clicked, so bots scraping the page don't pick it up.
+social:
+  linkedin: https://www.linkedin.com/in/bertbnk/
+  github: https://github.com/bertqrt
+  email_user: bertrandoseiowusu22
+  email_domain: gmail.com
+
+# How many days the latest post keeps its "new post" dot on the homepage.
+new_post_days: 3
+
 # Default share-preview image for links posted on WhatsApp, LinkedIn, X, etc.
 # A post can override it with its own `image:` in the front matter.
+default_image: &default_image /assets/images/og-share.png
+
 defaults:
   - scope:
       path: ""
     values:
-      image: /assets/images/og-share.png
+      image: *default_image

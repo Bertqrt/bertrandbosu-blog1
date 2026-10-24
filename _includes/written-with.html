@@ -1,0 +1,7 @@
+{%- comment -%}
+  Credit line for a post written with someone else. Set `written_with: "Name"`
+  in the post's front matter.
+{%- endcomment -%}
+{%- if include.name -%}
+<p class="written-with">Written with a friend, {{ include.name }}</p>
+{%- endif -%}

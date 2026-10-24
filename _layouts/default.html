@@ -36,33 +36,13 @@
 </head>
 <body>
   <div class="page">
-    <header class="site-header">
-      <a href="{{ '/' | relative_url }}" class="home-link">Bertrand Bosu</a>
-
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light and dark mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
-        </svg>
-      </button>
-
-      {% if page.layout == 'post' %}
-      <div class="reading-progress" aria-hidden="true">
-        <span class="reading-progress-bar"></span>
-      </div>
-      {% endif %}
-    </header>
+    {% include header.html %}
 
     <main>
       {{ content }}
     </main>
 
-    <footer class="footer">
-      <p>&copy; {{ site.time | date: '%Y' }} Bertrand Osei-Owusu Bosu</p>
-    </footer>
+    {% include footer.html %}
   </div>
 
   <button id="back-to-top" class="back-to-top" aria-label="Back to top">
@@ -71,53 +51,7 @@
     </svg>
   </button>
 
-  <script>
-    document.getElementById('theme-toggle').addEventListener('click', function () {
-      var html = document.documentElement;
-      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-
-    var backToTop = document.getElementById('back-to-top');
-    var isScrollingToTop = false;
-
-    function getScrollPosition() {
-      return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-    }
-
-    function checkScrollVisibility() {
-      if (isScrollingToTop) return;
-      if (getScrollPosition() > 400) {
-        backToTop.classList.add('visible');
-      } else {
-        backToTop.classList.remove('visible');
-      }
-    }
-
-    window.addEventListener('scroll', checkScrollVisibility, { passive: true });
-
-    backToTop.addEventListener('click', function () {
-      isScrollingToTop = true;
-      backToTop.classList.remove('visible');
-      backToTop.blur();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      var interval = setInterval(function () {
-        if (getScrollPosition() <= 10) {
-          clearInterval(interval);
-          isScrollingToTop = false;
-          backToTop.classList.remove('visible');
-        }
-      }, 50);
-
-      setTimeout(function () {
-        clearInterval(interval);
-        isScrollingToTop = false;
-        checkScrollVisibility();
-      }, 1000);
-    });
-  </script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
   <script src="https://instant.page/5.2.0" type="module" integrity="sha384-jnZyxPjiipYXnSU0ygqeac2q7CVYMbh84q0uHVRRxEtvFPiQYbXWUorga2aTKOasN"></script>
 </body>

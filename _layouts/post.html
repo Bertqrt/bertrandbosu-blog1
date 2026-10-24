@@ -1,15 +1,13 @@
 ---
 layout: default
 ---
-{% assign words = content | strip_html | number_of_words %}
-{% assign read_time = words | divided_by: 200 | at_least: 1 %}
 
 <article class="post">
   <a href="{{ '/' | relative_url }}" class="nav-link back-link">&larr; All Thoughts</a>
 
-  <p class="meta">{{ read_time }} min &middot; {{ page.date | date: "%b %-d, %Y" }}</p>
+  {% include post-meta.html content=content date=page.date %}
   <h1>{{ page.title }}</h1>
-  {% if page.written_with %}<p class="written-with">Written with a friend, {{ page.written_with }}</p>{% endif %}
+  {% include written-with.html name=page.written_with %}
   <div class="post-content">
     {{ content }}
   </div>
@@ -29,82 +27,3 @@ layout: default
   </div>
   {% endif %}
 </article>
-
-<script>
-  (function () {
-    var btn = document.querySelector('.share-btn');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var data = { title: btn.dataset.title, url: window.location.href };
-      if (navigator.share) {
-        navigator.share(data).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(data.url).then(function () {
-          var old = btn.textContent;
-          btn.textContent = 'Link copied';
-          setTimeout(function () { btn.textContent = old; }, 1800);
-        }).catch(function () {});
-      }
-    });
-  })();
-
-  (function () {
-    if (!navigator.clipboard) return;
-    document.querySelectorAll('.post-content pre').forEach(function (pre) {
-      var wrapper = document.createElement('div');
-      wrapper.className = 'code-block';
-      pre.parentNode.insertBefore(wrapper, pre);
-      wrapper.appendChild(pre);
-
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copy';
-      btn.setAttribute('aria-label', 'Copy code');
-      wrapper.appendChild(btn);
-
-      btn.addEventListener('click', function () {
-        var code = pre.querySelector('code') || pre;
-        navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).then(function () {
-          btn.textContent = 'Copied';
-          btn.classList.add('copied');
-          setTimeout(function () {
-            btn.textContent = 'Copy';
-            btn.classList.remove('copied');
-          }, 1800);
-        }).catch(function () {});
-      });
-    });
-  })();
-
-  (function () {
-    var bar = document.querySelector('.reading-progress-bar');
-    var content = document.querySelector('.post-content');
-    var header = document.querySelector('.site-header');
-    if (!bar || !content) return;
-    var ticking = false;
-
-    function update() {
-      ticking = false;
-      var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var rect = content.getBoundingClientRect();
-      var top = rect.top + scrollY - (header ? header.offsetHeight : 0);
-      var end = rect.bottom + scrollY - window.innerHeight;
-      var progress = end <= top ? 1 : (scrollY - top) / (end - top);
-      progress = Math.min(1, Math.max(0, progress));
-      bar.style.transform = 'scaleX(' + progress + ')';
-    }
-
-    function requestUpdate() {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    }
-
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    window.addEventListener('load', requestUpdate);
-    update();
-  })();
-</script>
