@@ -1,0 +1,15 @@
+// Small phones and desktop scaling.
+
+@media (max-width: 480px) {
+  .intro h1 { font-size: 2.1rem; }
+}
+
+/* Desktop screens have room to breathe: scale everything up a bit
+   so the page doesn't look zoomed out. Mobile/tablet stay untouched. */
+@media (min-width: 1024px) {
+  html { font-size: 118%; }
+  .page { max-width: 760px; }
+  /* ...except the header, which only needs to be a slim bar */
+  .site-header { padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 2rem; }
+  .home-link { font-size: 1rem; }
+}

@@ -1,0 +1,71 @@
+// Floating glass back-to-top button.
+
+.back-to-top {
+  position: fixed;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  right: calc(1.5rem + env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--glass-tint);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--accent);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 1px var(--glass-rim),
+    inset 0 -1px 2px var(--glass-edge),
+    0 6px 16px var(--glass-shadow),
+    0 1px 3px var(--glass-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 30;
+  overflow: hidden;
+}
+
+/* Specular shine across the top of the bubble */
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 70% at 30% 0%, var(--glass-rim), transparent 55%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top.visible:hover,
+.back-to-top.visible:focus-visible { transform: translateY(0) scale(1.06); }
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.back-to-top svg { width: 20px; height: 20px; position: relative; }
+
+/* Browsers without backdrop-filter, and readers who ask their device
+   to reduce transparency, get a solid back-to-top button instead */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .back-to-top { background: var(--paper); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .back-to-top {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

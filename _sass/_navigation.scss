@@ -1,0 +1,31 @@
+// Nav links, previous/next links, footer.
+
+.nav-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--accent);
+}
+
+.back-link { margin-bottom: 1.75rem; }
+
+.post-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.next-link {
+  margin-left: auto;
+}
+
+.footer { margin-top: 3rem; font-size: 0.8rem; color: var(--ink-soft); }

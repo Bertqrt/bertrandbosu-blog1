@@ -1,0 +1,9 @@
+// Bigger tap areas for small links and buttons.
+
+.theme-toggle,
+.social a,
+.nav-link { position: relative; }
+
+.theme-toggle::after { content: ""; position: absolute; inset: -8px; }
+.social a::after { content: ""; position: absolute; inset: -12px -8px; }
+.nav-link::after { content: ""; position: absolute; inset: -8px -4px; }
