@@ -27,6 +27,9 @@ New posts ("Thoughts") go through these steps, in order:
 
 - Jekyll blog hosted on GitHub Pages at https://bertqrt.github.io/bertrandbosu-blog1/ (note the `baseurl`, so always use `relative_url` for links and assets).
 - Posts live in `_posts/` and need `layout: post` in their front matter.
-- All styling is in `assets/css/style.css`. Colors are CSS variables on `:root` with dark mode overrides under `[data-theme="dark"]`; reuse them so new UI matches both themes.
+- Styling lives in `_sass/`, one partial per part of the site, imported in order by `assets/css/style.scss` (compiled to `style.css`). Colors are CSS variables on `:root` in `_sass/_base.scss` with dark mode overrides under `[data-theme="dark"]`; reuse them so new UI matches both themes.
+- All JavaScript lives in `assets/js/site.js`, except the theme-setting snippet in the `<head>` of `_layouts/default.html` (it must run before the page paints). Each block in `site.js` checks its element exists, so the file loads on every page.
+- Shared markup lives in `_includes/` (header, footer, social links, post meta line, "written with" credit). Site text and settings (bio, social links, footer name, default share image, `new_post_days`) live in `_config.yml`.
+- Posts can set `written_with: "Name"` to show a "Written with a friend" credit on the homepage and post page.
 - Fonts: Source Serif 4 (headings), Inter (body), Space Mono (small uppercase labels and code).
 - Only use plugins GitHub Pages supports (currently `jekyll-seo-tag`, `jekyll-feed`, `jekyll-sitemap`).
