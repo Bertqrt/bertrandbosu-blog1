@@ -34,46 +34,54 @@ function copyWithFeedback(btn, text) {
   });
 })();
 
-// Back-to-top button: shows after scrolling down, hides while it scrolls you up.
+// Back-to-top button with a scroll progress ring. The ring fills clockwise
+// from 12 o'clock as you scroll: empty at the top, a full circle at the bottom.
 (function () {
-  var backToTop = document.getElementById('back-to-top');
-  if (!backToTop) return;
-  var isScrollingToTop = false;
+  var btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  var circle = btn.querySelector('.ring circle');
+  var CIRCUMFERENCE = 150.8; // 2 * pi * 24, the ring's radius
+  var SHOW_AFTER = 500;      // px scrolled before the button appears
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var lastProgress = -1;
+  var lastVisible = null;
+  var ticking = false;
 
-  function getScrollPosition() {
-    return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-  }
+  function update() {
+    ticking = false;
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    progress = Math.round(progress * 1000) / 1000;
 
-  function checkScrollVisibility() {
-    if (isScrollingToTop) return;
-    if (getScrollPosition() > 400) {
-      backToTop.classList.add('visible');
-    } else {
-      backToTop.classList.remove('visible');
+    // Only touch the DOM when something actually changed.
+    if (progress !== lastProgress) {
+      lastProgress = progress;
+      circle.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
+    }
+    var visible = scrollY > SHOW_AFTER;
+    if (visible !== lastVisible) {
+      lastVisible = visible;
+      btn.classList.toggle('visible', visible);
+      btn.tabIndex = visible ? 0 : -1; // keep keyboard focus off it while hidden
     }
   }
 
-  window.addEventListener('scroll', checkScrollVisibility, { passive: true });
+  function requestUpdate() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
 
-  backToTop.addEventListener('click', function () {
-    isScrollingToTop = true;
-    backToTop.classList.remove('visible');
-    backToTop.blur();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
+  update();
 
-    var interval = setInterval(function () {
-      if (getScrollPosition() <= 10) {
-        clearInterval(interval);
-        isScrollingToTop = false;
-        backToTop.classList.remove('visible');
-      }
-    }, 50);
-
-    setTimeout(function () {
-      clearInterval(interval);
-      isScrollingToTop = false;
-      checkScrollVisibility();
-    }, 1000);
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    btn.blur();
   });
 })();
 
@@ -136,38 +144,6 @@ document.querySelectorAll('.new-dot').forEach(function (dot) {
       copyWithFeedback(btn, code.innerText.replace(/\n$/, ''));
     });
   });
-})();
-
-// Post page: reading progress bar under the header.
-(function () {
-  var bar = document.querySelector('.reading-progress-bar');
-  var content = document.querySelector('.post-content');
-  var header = document.querySelector('.site-header');
-  if (!bar || !content) return;
-  var ticking = false;
-
-  function update() {
-    ticking = false;
-    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var rect = content.getBoundingClientRect();
-    var top = rect.top + scrollY - (header ? header.offsetHeight : 0);
-    var end = rect.bottom + scrollY - window.innerHeight;
-    var progress = end <= top ? 1 : (scrollY - top) / (end - top);
-    progress = Math.min(1, Math.max(0, progress));
-    bar.style.transform = 'scaleX(' + progress + ')';
-  }
-
-  function requestUpdate() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
-  }
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate);
-  window.addEventListener('load', requestUpdate);
-  update();
 })();
 
 // RSS page: copy the feed link.

@@ -1,11 +1,12 @@
-// Floating glass back-to-top button.
+// Floating glass back-to-top button with a scroll progress ring.
 
 .back-to-top {
   position: fixed;
   bottom: calc(1.5rem + env(safe-area-inset-bottom));
   right: calc(1.5rem + env(safe-area-inset-right));
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border-radius: 50%;
   background: var(--glass-tint);
   backdrop-filter: blur(8px);
@@ -21,12 +22,22 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  z-index: 30;
+  -webkit-tap-highlight-color: transparent;
+
+  // Hidden until you've scrolled down a bit.
   opacity: 0;
   pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 30;
-  overflow: hidden;
+  transform: translateY(12px) scale(0.8);
+  transition:
+    opacity 0.25s ease,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
 }
 
 /* Specular shine across the top of the bubble */
@@ -40,21 +51,58 @@
   pointer-events: none;
 }
 
-.back-to-top.visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.back-to-top.visible:hover,
-.back-to-top.visible:focus-visible { transform: translateY(0) scale(1.06); }
-
 .back-to-top:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
-.back-to-top svg { width: 20px; height: 20px; position: relative; }
+.back-to-top .arrow {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.back-to-top:hover .arrow,
+.back-to-top:focus-visible .arrow { transform: translateY(-2px); }
+
+// The ring sits over the button's 1px border and is rotated so the stroke
+// starts at 12 o'clock. site.js shrinks stroke-dashoffset as you scroll.
+.back-to-top .ring {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.back-to-top .ring circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 150.8;
+  stroke-dashoffset: 150.8;
+}
+
+@media (max-width: 480px) {
+  .back-to-top {
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    right: calc(1rem + env(safe-area-inset-right));
+  }
+}
+
+// Reduced motion: a quick fade only, no slide, scale or nudge.
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transform: none;
+    transition: opacity 0.15s linear;
+  }
+  .back-to-top .arrow { transition: none; }
+  .back-to-top:hover .arrow,
+  .back-to-top:focus-visible .arrow { transform: none; }
+}
 
 /* Browsers without backdrop-filter, and readers who ask their device
    to reduce transparency, get a solid back-to-top button instead */
