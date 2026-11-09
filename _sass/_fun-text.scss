@@ -1,0 +1,62 @@
+// Playful inline text styles for posts. Use them sparingly, on lines meant
+// to be read with a grin or that deserve a beat of emphasis.
+
+// A number worth noticing, e.g. <span class="count">35</span>
+.post-content .count {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 0.9em;
+  color: var(--accent);
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.05em 0.5em;
+  white-space: nowrap;
+}
+
+// A quiet side comment, said under your breath.
+.post-content .aside {
+  font-size: 0.88em;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+// Said loudly, in caps.
+.post-content .shout {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+// Crossed out on purpose, as a joke.
+.post-content del {
+  color: var(--ink-soft);
+  text-decoration-thickness: 2px;
+}
+
+// A line that deserves its own moment.
+.post-content p.moment {
+  font-family: "Source Serif 4", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  margin: 1.75rem 0;
+}
+
+// Scripture or another quoted passage, styled like a guest piece.
+.verse {
+  margin: 0 0 1.75rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--line);
+  max-width: 560px;
+}
+
+.verse p {
+  font-family: "Source Serif 4", serif;
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
