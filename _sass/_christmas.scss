@@ -25,12 +25,11 @@
   pointer-events: none;
 }
 
-// Snow that stays put while the page scrolls over it. The flakes are SVG
+// Snow in the background that scrolls with the page. The flakes are SVG
 // circles, so they stay sharp on high-resolution screens.
 .xmas {
   background-image: url("../images/snow-light.svg");
   background-size: 360px 280px;
-  background-attachment: fixed;
 }
 
 [data-theme="dark"] .xmas {
