@@ -63,6 +63,7 @@
 
 .xmas .back-to-top .ring .candy circle {
   stroke-width: 3;
+  stroke-linecap: butt;
   stroke-dasharray: none;
   stroke-dashoffset: 0;
 }
@@ -71,5 +72,5 @@
 
 .xmas .back-to-top .ring .candy .candy-white {
   stroke: #fffaf2;
-  stroke-dasharray: 3.2 3.2;
+  stroke-dasharray: 3.77 3.77; // 20 red and 20 white stripes around the ring
 }
