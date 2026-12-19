@@ -22,17 +22,17 @@ a, button {
 }
 
 [data-theme="dark"] {
-  --paper: #1b1815;
-  --ink: #f2ede4;
-  --ink-soft: #a89f8f;
+  --paper: #151515;
+  --ink: #ededed;
+  --ink-soft: #a0a0a0;
   --accent: #5fae97;
-  --line: #34302a;
-  --header-bg: rgba(27, 24, 21, 0.72);
-  --glass-tint: rgba(42, 38, 33, 0.45);
+  --line: #2b2b2b;
+  --header-bg: rgba(21, 21, 21, 0.72);
+  --glass-tint: rgba(36, 36, 36, 0.45);
   --glass-rim: rgba(255, 255, 255, 0.12);
   --glass-edge: rgba(255, 255, 255, 0.08);
   --glass-shadow: rgba(0, 0, 0, 0.4);
-  --code-bg: #24201c;
+  --code-bg: #1f1f1f;
   --code-string: #d9a066;
 }
 
