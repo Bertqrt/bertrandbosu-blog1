@@ -13,7 +13,7 @@ The other day Thea suggested something. *"What if you do a 12 days of Christmas 
 
 I was a bit confused, because when she said it, on Friday, there were way fewer than 12 days left. Never mind that though. It's a really good idea, so I'm doing it. **I'll write every day till the 25th of December.**
 
-Funny thing though. While writing this, I found out the 12 days of Christmas don't even come *before* Christmas. They run from the 25th of December to the 5th of January. So we both got it wrong, kind of. I'm still calling it that.
+Funny thing is, while writing this I found out the 12 days of Christmas don't even come *before* Christmas. They run from the 25th of December to the 5th of January. So we both got it wrong, kind of. I'm still calling it 12 days of Christmas though 🤷
 
 The problem now is... what exactly do I write about?
 
