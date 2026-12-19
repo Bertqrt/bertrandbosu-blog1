@@ -39,7 +39,7 @@ function copyWithFeedback(btn, text) {
 (function () {
   var btn = document.getElementById('back-to-top');
   if (!btn) return;
-  var circle = btn.querySelector('.ring circle');
+  var circle = btn.querySelector('.ring .progress');
   var CIRCUMFERENCE = 150.8; // 2 * pi * 24, the ring's radius
   var SHOW_AFTER = 500;      // px scrolled before the button appears
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

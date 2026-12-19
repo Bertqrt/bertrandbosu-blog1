@@ -1,11 +1,13 @@
 {%- comment -%}
   The "5 min · Oct 12, 2026" line shown above a post title, on the homepage
   and on the post page. Pass the post's rendered `content` and its `date`;
-  pass `new=true` to add the "new" label.
+  pass `new=true` to add the "new" label, and `series` to add the holly
+  sprig on 12 days of Christmas posts.
 {%- endcomment -%}
 {%- assign words = include.content | strip_html | number_of_words -%}
 {%- assign read_time = words | divided_by: 200 | at_least: 1 -%}
 <p class="meta">
+  {% if include.series == "12-days" %}<svg class="holly" viewBox="0 0 28 18" aria-hidden="true" focusable="false"><path d="M2 10 C5 4, 10 3, 13 8 C10 8, 8 11, 9 14 C6 12, 4 13, 2 10Z" fill="#2f5d50"/><path d="M26 10 C23 4, 18 3, 15 8 C18 8, 20 11, 19 14 C22 12, 24 13, 26 10Z" fill="#3d7564"/><circle cx="12.5" cy="11" r="2.4" fill="#c0392b"/><circle cx="15.8" cy="11.6" r="2.4" fill="#a3312b"/><circle cx="14" cy="8.6" r="2.2" fill="#d2483a"/></svg>{% endif %}
   {% if include.new %}<span class="new-label" data-date="{{ include.date | date_to_xmlschema }}" data-days="{{ site.new_post_days }}">New</span>{% endif %}
   {{ read_time }} min &middot; {{ include.date | date: "%b %-d, %Y" }}
 </p>

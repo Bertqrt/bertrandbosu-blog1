@@ -2,6 +2,7 @@
 layout: post
 title: "12 days of Christmas (kind of)"
 date: 2026-12-19
+series: 12-days
 excerpt: "Thea gave me an idea, so I'm writing every day till Christmas."
 ---
 

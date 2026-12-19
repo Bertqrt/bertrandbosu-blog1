@@ -34,7 +34,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
+<body{% if page.series == "12-days" %} class="xmas"{% endif %}>
   <div class="page">
     {% include header.html %}
 
@@ -49,7 +49,17 @@
     <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 19V5M5 12l7-7 7 7"/>
     </svg>
-    <svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="24"/></svg>
+    {% if page.series == "12-days" %}
+    <svg class="ring" viewBox="0 0 50 50" aria-hidden="true">
+      <defs><mask id="candy-mask"><circle class="progress" cx="25" cy="25" r="24"/></mask></defs>
+      <g class="candy" mask="url(#candy-mask)">
+        <circle class="candy-red" cx="25" cy="25" r="24"/>
+        <circle class="candy-white" cx="25" cy="25" r="24"/>
+      </g>
+    </svg>
+    {% else %}
+    <svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle class="progress" cx="25" cy="25" r="24"/></svg>
+    {% endif %}
   </button>
 
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

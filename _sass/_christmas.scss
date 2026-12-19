@@ -1,0 +1,75 @@
+// Holiday touches. The Santa hat shows on every page; everything else only
+// on posts with `series: 12-days` in their front matter (body.xmas).
+
+// Santa hat tipped onto the "B" of the site name.
+.home-link { position: relative; display: inline-block; }
+
+.santa-hat {
+  position: absolute;
+  width: 22px;
+  height: 18px;
+  left: -7px;
+  top: -9px;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+// String of fairy lights along the bottom edge of the header.
+.xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 16px;
+  background: url("../images/christmas-lights.svg") repeat-x left top;
+  pointer-events: none;
+}
+
+// Snow dots that stay put while the page scrolls over them.
+.xmas {
+  --snow: rgba(110, 140, 175, 0.8);
+  background-image:
+    radial-gradient(4px 4px at 30px 40px, var(--snow), transparent),
+    radial-gradient(3px 3px at 140px 110px, var(--snow), transparent),
+    radial-gradient(4.5px 4.5px at 250px 60px, var(--snow), transparent),
+    radial-gradient(3px 3px at 330px 190px, var(--snow), transparent),
+    radial-gradient(3.5px 3.5px at 80px 230px, var(--snow), transparent),
+    radial-gradient(3px 3px at 200px 250px, var(--snow), transparent);
+  background-size: 340px 260px;
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] .xmas { --snow: rgba(255, 255, 255, 0.5); }
+
+// Holly sprig before the read time.
+.holly {
+  width: 28px;
+  height: 18px;
+  margin-right: 0.45rem;
+  flex-shrink: 0;
+}
+
+// Back-to-top: red arrow inside a candy-cane progress ring. The mask
+// circle is the one site.js fills as you scroll.
+.xmas .back-to-top { color: #c0392b; }
+[data-theme="dark"] .xmas .back-to-top { color: #e0675d; }
+
+.xmas .back-to-top .ring { overflow: visible; }
+
+.xmas .back-to-top .ring .progress {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.xmas .back-to-top .ring .candy circle {
+  stroke-width: 3;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
+
+.xmas .back-to-top .ring .candy-red { stroke: #c0392b; }
+
+.xmas .back-to-top .ring .candy .candy-white {
+  stroke: #fffaf2;
+  stroke-dasharray: 3.2 3.2;
+}

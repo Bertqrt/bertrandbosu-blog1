@@ -5,7 +5,7 @@ layout: default
 <article class="post">
   <a href="{{ '/' | relative_url }}" class="nav-link back-link">&larr; All Thoughts</a>
 
-  {% include post-meta.html content=content date=page.date %}
+  {% include post-meta.html content=content date=page.date series=page.series %}
   <h1>{{ page.title }}</h1>
   {% include written-with.html name=page.written_with %}
   <div class="post-content">
