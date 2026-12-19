@@ -96,13 +96,13 @@ function copyWithFeedback(btn, text) {
   });
 })();
 
-// Homepage: hide the new-post dot once the latest post is older than
+// Homepage: hide the "new" label once the latest post is older than
 // `new_post_days` in _config.yml.
-document.querySelectorAll('.new-dot').forEach(function (dot) {
-  var days = parseFloat(dot.dataset.days) || 3;
-  var daysSince = (Date.now() - new Date(dot.dataset.date)) / (1000 * 60 * 60 * 24);
+document.querySelectorAll('.new-label').forEach(function (label) {
+  var days = parseFloat(label.dataset.days) || 3;
+  var daysSince = (Date.now() - new Date(label.dataset.date)) / (1000 * 60 * 60 * 24);
   if (daysSince > days) {
-    dot.remove();
+    label.remove();
   }
 });
 

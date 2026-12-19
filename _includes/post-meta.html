@@ -1,11 +1,11 @@
 {%- comment -%}
   The "5 min · Oct 12, 2026" line shown above a post title, on the homepage
   and on the post page. Pass the post's rendered `content` and its `date`;
-  pass `new=true` to add the new-post dot.
+  pass `new=true` to add the "new" label.
 {%- endcomment -%}
 {%- assign words = include.content | strip_html | number_of_words -%}
 {%- assign read_time = words | divided_by: 200 | at_least: 1 -%}
 <p class="meta">
-  {% if include.new %}<span class="new-dot" data-date="{{ include.date | date_to_xmlschema }}" data-days="{{ site.new_post_days }}" role="img" aria-label="New post" title="New post"></span>{% endif %}
+  {% if include.new %}<span class="new-label" data-date="{{ include.date | date_to_xmlschema }}" data-days="{{ site.new_post_days }}">New</span>{% endif %}
   {{ read_time }} min &middot; {{ include.date | date: "%b %-d, %Y" }}
 </p>
