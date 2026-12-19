@@ -25,21 +25,17 @@
   pointer-events: none;
 }
 
-// Snow dots that stay put while the page scrolls over them.
+// Snow that stays put while the page scrolls over it. The flakes are SVG
+// circles, so they stay sharp on high-resolution screens.
 .xmas {
-  --snow: rgba(110, 140, 175, 0.8);
-  background-image:
-    radial-gradient(4px 4px at 30px 40px, var(--snow), transparent),
-    radial-gradient(3px 3px at 140px 110px, var(--snow), transparent),
-    radial-gradient(4.5px 4.5px at 250px 60px, var(--snow), transparent),
-    radial-gradient(3px 3px at 330px 190px, var(--snow), transparent),
-    radial-gradient(3.5px 3.5px at 80px 230px, var(--snow), transparent),
-    radial-gradient(3px 3px at 200px 250px, var(--snow), transparent);
-  background-size: 340px 260px;
+  background-image: url("../images/snow-light.svg");
+  background-size: 360px 280px;
   background-attachment: fixed;
 }
 
-[data-theme="dark"] .xmas { --snow: rgba(255, 255, 255, 0.5); }
+[data-theme="dark"] .xmas {
+  background-image: url("../images/snow-dark.svg");
+}
 
 // Holly sprig before the read time.
 .holly {
