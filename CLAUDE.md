@@ -31,6 +31,6 @@ New posts ("Thoughts") go through these steps, in order:
 - All JavaScript lives in `assets/js/site.js`, except the theme-setting snippet in the `<head>` of `_layouts/default.html` (it must run before the page paints). Each block in `site.js` checks its element exists, so the file loads on every page.
 - Shared markup lives in `_includes/` (header, footer, social links, post meta line, "written with" credit). Site text and settings (bio, social links, footer name, default share image, `new_post_days`) live in `_config.yml`.
 - Posts can set `written_with: "Name"` to show a "Written with a friend" credit on the homepage and post page.
-- Christmas: a Santa hat sits on the site name on every page (`_includes/santa-hat.html`). Posts with `series: 12-days` also get fairy lights under the header, snow in the background (scrolls with the page), a holly sprig before the read time and a candy-cane back-to-top ring (`_sass/_christmas.scss`).
+- Christmas: a Santa hat sits on the site name on every page (`_includes/santa-hat.html`). Posts with `series: 12-days` also get fairy lights under the header, snow in the background (scrolls with the page), a holly sprig before the read time (on the post page and the homepage list) and a candy-cane back-to-top ring (`_sass/_christmas.scss`).
 - Fonts: Source Serif 4 (headings), Inter (body), Space Mono (small uppercase labels and code).
 - Only use plugins GitHub Pages supports (currently `jekyll-seo-tag`, `jekyll-feed`, `jekyll-sitemap`).
